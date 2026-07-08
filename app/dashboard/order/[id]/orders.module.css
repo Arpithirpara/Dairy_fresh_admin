@@ -1,0 +1,322 @@
+/* ==========================================================================
+   Order Detail — Ledger-style admin view
+   Palette : ink #14161B · paper #FAFAF8 · card #FFFFFF · line #E4E1DA
+             signal blue #3B5BFF · success #1A7F4E · warn #B5740B · danger #C23B3B
+   Type    : system sans for UI text, ui-monospace for IDs / amounts / qty
+   ========================================================================== */
+
+.pageContainer {
+  min-height: 100vh;
+  background: #FAFAF8;
+  background-image:
+    radial-gradient(circle at 1px 1px, #E4E1DA 1px, transparent 0);
+  background-size: 24px 24px;
+  padding: 48px 24px 80px;
+  display: flex;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.pageCard {
+  width: 100%;
+  max-width: 760px;
+  background: #FFFFFF;
+  border: 1px solid #E4E1DA;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(20, 22, 27, 0.04);
+  overflow: hidden;
+}
+
+/* ---------- Header ---------- */
+
+.modalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 28px 32px;
+  border-bottom: 1px solid #E4E1DA;
+  background: #14161B;
+}
+
+.modalTitle {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #FAFAF8;
+}
+
+.modalMeta {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #9499A6;
+  letter-spacing: 0.01em;
+}
+
+.closeBtn {
+  font-size: 13px;
+  font-weight: 500;
+  color: #FAFAF8;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.closeBtn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.closeBtn:focus-visible {
+  outline: 2px solid #3B5BFF;
+  outline-offset: 2px;
+}
+
+/* ---------- Sections ---------- */
+
+.modalSection {
+  padding: 28px 32px;
+  border-bottom: 1px solid #E4E1DA;
+}
+
+.modalSection:last-child {
+  border-bottom: none;
+}
+
+.modalSectionTitle {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #6B7080;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modalSectionTitle::before {
+  content: "";
+  width: 3px;
+  height: 12px;
+  background: #3B5BFF;
+  border-radius: 1px;
+}
+
+/* ---------- Info grid (customer / address) ---------- */
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.infoItem label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9499A6;
+}
+
+.infoItem span {
+  font-size: 14.5px;
+  color: #14161B;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.infoItem .mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13.5px;
+}
+
+/* ---------- Product rows ---------- */
+
+.productRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #F0EEE8;
+}
+
+.productRow:last-of-type {
+  border-bottom: none;
+}
+
+.productImg {
+  width: 52px;
+  height: 52px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 1px solid #E4E1DA;
+  background: #FAFAF8;
+  flex-shrink: 0;
+}
+
+.productName {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #14161B;
+  line-height: 1.3;
+}
+
+.productQty {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  color: #6B7080;
+  margin-top: 3px;
+  letter-spacing: 0.02em;
+}
+
+.productPrice {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #14161B;
+  flex-shrink: 0;
+}
+
+.totalRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1.5px solid #14161B;
+}
+
+.totalLabel {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6B7080;
+}
+
+.totalAmount {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: #14161B;
+}
+
+/* ---------- Timeline (signature element: ledger rail) ---------- */
+
+.timeline {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  padding-top: 6px;
+}
+
+.timelineItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  text-align: center;
+}
+
+.timelineItem::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: -50%;
+  width: 100%;
+  height: 2px;
+  background: #E4E1DA;
+  z-index: 0;
+}
+
+.timelineItem:first-child::before {
+  display: none;
+}
+
+.timelineDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #D8D4CC;
+  position: relative;
+  z-index: 1;
+  transition: all 0.2s ease;
+}
+
+.timelineDot.done {
+  background: #14161B;
+  border-color: #14161B;
+}
+
+.timelineItem:has(.done)::before {
+  background: #14161B;
+}
+
+.timelineDot.active {
+  background: #3B5BFF;
+  border-color: #3B5BFF;
+  box-shadow: 0 0 0 4px rgba(59, 91, 255, 0.16);
+}
+
+.timelineLabel {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #9499A6;
+  letter-spacing: 0.01em;
+}
+
+.timelineItem:has(.done) .timelineLabel,
+.timelineItem:has(.active) .timelineLabel {
+  color: #14161B;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .pageContainer {
+    padding: 0;
+  }
+
+  .pageCard {
+    border: none;
+    border-radius: 0;
+    max-width: 100%;
+    min-height: 100vh;
+  }
+
+  .modalHeader,
+  .modalSection {
+    padding: 20px;
+  }
+
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .timelineLabel {
+    font-size: 10.5px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .closeBtn,
+  .timelineDot {
+    transition: none;
+  }
+}

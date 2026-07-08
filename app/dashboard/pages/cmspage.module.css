@@ -1,0 +1,186 @@
+.page {
+  padding-top: 76px;    /* header height + gap */
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.topBar h1 {
+  font-size: 32px;
+  color: #1e3a8a;
+}
+
+.topBar p {
+  color: #64748b;
+}
+
+.addBtn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.filterBox {
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 15px;
+  border-radius: 14px;
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+.filterBtns {
+  display: flex;
+  gap: 10px;
+}
+
+.filterBtns button {
+  padding: 10px 18px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  border-radius: 10px;
+}
+
+.activeFilter {
+  background: #2563eb !important;
+  color: white;
+}
+
+.tableWrapper {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  text-align: left;
+  background:blue;
+  color:white;
+  padding: 18px;
+}
+
+.table td {
+  padding: 18px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.nameCell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.activeBadge {
+  background: #beefcf;
+  color: green;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+.inactiveBadge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #fee2e2;   /* halka red background */
+  color: #dc2626;        /* red text */
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.actionBtns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.editBtn {
+  background: #0f4cff;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-decoration: none; /* underline remove */
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  gap:10px
+}
+
+.editBtn:hover {
+  background: #0038d6;
+  text-decoration: none;
+}
+
+.deleteBtn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+
+
+
+
+
+.noDataCell {
+  text-align: center;
+  padding: 40px 20px;
+  background: #fff;
+}
+
+.noData {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #6b7280;
+}
+
+.noDataIcon {
+  font-size: 42px;
+  opacity: 0.8;
+}
+
+.noData h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #111827;
+}
+
+.noData p {
+  margin: 0;
+  font-size: 14px;
+  color: #6b7280;
+}

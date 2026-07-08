@@ -1,0 +1,89 @@
+.container {
+  padding-top: 76px;    /* header height + gap */
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 5px;
+}
+
+.count {
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.tableWrapper {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead {
+  background:blue;
+}
+
+.table th {
+  text-align: left;
+  padding: 18px;
+  font-size: 13px;
+  color:white;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.table td {
+  padding: 18px;
+  border-top: 1px solid #e2e8f0;
+  color: #0f172a;
+}
+
+.deleteBtn {
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  min-width: 80px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.pagination button {
+  padding: 8px 14px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.activePage {
+  background: #2563eb !important;
+  color: white !important;
+  border-color: #2563eb !important;
+}

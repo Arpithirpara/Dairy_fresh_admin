@@ -1,0 +1,589 @@
+/* ────────────────────────────────────────────────
+   Dairy Admin — Add Product CSS Module
+   Theme: White background + Black text
+──────────────────────────────────────────────── */
+
+:root {
+  --white:   #FFFFFF;
+  --surface: #FFFFFF;
+  --cream:   #FFFFFF;
+  --green:   #2563EB;
+  --green2:  #1D4ED8;
+  --greenBg: #EFF6FF;
+  --greenBd: #93C5FD;
+  --earth:   #000000;
+  --muted:   #000000;
+  --border:  #BFDBFE;
+  --gold:    #E8A820;
+  --red:     #C94040;
+  --redBg:   #FDEAEA;
+  --redBd:   #F0B8B8;
+  --radius:  14px;
+  --shadow:  0 4px 20px rgba(37,99,235,0.08);
+}
+
+/* ── Page Wrapper ── */
+.pageWrapper {
+  min-height: 100vh;
+  background: var(--white);
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  color: var(--earth);
+  padding-top:76px; 
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 28px 32px 0;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.breadcrumb {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0 0 6px;
+  letter-spacing: 0.04em;
+}
+.breadcrumbCurrent {
+  color: #000;
+  font-weight: 800;
+}
+
+.pageTitle {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--earth);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.headerActions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btnCancel {
+  background: var(--white);
+  color: var(--green);
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 10px 22px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.18s;
+}
+.btnCancel:hover { background: var(--greenBg); }
+
+.btnSave {
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 10px 24px;
+  cursor: pointer;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.18s;
+  box-shadow: 0 3px 12px rgba(37,99,235,0.28);
+}
+.btnSave:hover:not(:disabled) {
+  background: var(--green2);
+  box-shadow: 0 6px 18px rgba(37,99,235,0.35);
+}
+.btnSave:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.savingDot {
+  width: 7px; height: 7px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 0.8s ease-in-out infinite alternate;
+}
+@keyframes pulse { from { opacity: 0.3; } to { opacity: 1; } }
+
+/* ── Tabs Bar ── */
+.tabsBar {
+  display: flex;
+  gap: 4px;
+  padding: 20px 32px 0;
+  border-bottom: 1.5px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.tab {
+  background: none;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 10px 18px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.18s;
+  margin-bottom: -1.5px;
+}
+.tab:hover { color: var(--green); }
+.tabActive {
+  color: var(--green) !important;
+  border-bottom-color: var(--green) !important;
+  font-weight: 900;
+}
+
+/* ── Card ── */
+.card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin: 0 32px;
+  box-shadow: var(--shadow);
+}
+
+/* ── Basic Grid ── */
+.basicGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fieldSpan2 { grid-column: span 2; }
+
+.fieldLabel {
+  font-size: 11px;
+  font-weight: 800;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.input {
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #000;
+  font-family: inherit;
+  outline: none;
+  background: var(--white);
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+  appearance: none;
+}
+.input:focus {
+  border-color: var(--green);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.10);
+}
+.input::placeholder { color: #93C5FD; }
+
+/* Weight row */
+.weightWrapper {
+  display: flex;
+  gap: 8px;
+}
+.weightInput {
+  flex: 1;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #000;
+  font-family: inherit;
+  outline: none;
+  background: var(--white);
+  transition: border-color 0.18s;
+}
+.weightInput:focus {
+  border-color: var(--green);
+  background: var(--white);
+}
+.weightUnit {
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #000;
+  font-family: inherit;
+  background: var(--white);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.18s;
+  appearance: none;
+  text-align: center;
+}
+.weightUnit:focus { border-color: var(--green); }
+
+/* ── Description Textareas (CKEditor replacement) ── */
+.descriptionBoxSmall {
+  width: 100%;
+  min-height: 70px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  background: var(--white);
+  color: #000;
+  outline: none;
+  resize: vertical;
+  box-sizing: border-box;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.descriptionBoxSmall:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.10);
+}
+.descriptionBoxSmall::placeholder { color: #93C5FD; }
+
+.descriptionBoxLarge {
+  width: 100%;
+  min-height: 220px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  background: var(--white);
+  color: #000;
+  outline: none;
+  resize: vertical;
+  box-sizing: border-box;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.descriptionBoxLarge:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.10);
+}
+.descriptionBoxLarge::placeholder { color: #93C5FD; }
+
+/* ── Variations Tab ── */
+.variationsWrap { }
+
+.tabHint {
+  font-size: 13px;
+  color: #000;
+  font-weight: 600;
+  margin: 0 0 20px;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 20px;
+  color: #000;
+  font-size: 14px;
+  font-weight: 600;
+}
+.emptyIcon { font-size: 36px; }
+
+.varHeader {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 100px;
+  gap: 10px;
+  padding: 0 2px 8px;
+}
+.varHeader span {
+  font-size: 10px;
+  font-weight: 800;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.varRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 100px;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+
+.varRemoveBtn {
+  background: var(--redBg);
+  color: var(--red);
+  border: 1.5px solid var(--redBd);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 10px 8px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.18s;
+  width: 100%;
+}
+.varRemoveBtn:hover {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+}
+
+.addVarBtn {
+  background: var(--greenBg);
+  color: var(--green2);
+  border: 1.5px solid var(--greenBd);
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 10px 22px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.18s;
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.addVarBtn:hover {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+
+/* ── Media Tab ── */
+.mediaWrap { }
+
+.imgGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ── Image Box ── */
+.imgBox {
+  width: 130px;
+  height: 130px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.imgBox:hover { border-color: var(--green); }
+
+/* Main slot — slightly bigger */
+.imgBoxMain {
+  width: 180px;
+  height: 130px;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.13);
+}
+
+.imgBoxFilled { border-style: solid; }
+
+.imgBoxDrag {
+  border-color: var(--green) !important;
+  background: var(--greenBg) !important;
+}
+
+.hiddenInput { display: none; }
+
+.imgBoxThumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s;
+}
+.imgBox:hover .imgBoxThumb { transform: scale(1.04); }
+
+/* ⭐ Star button */
+.starBtn {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.90);
+  color: #ccc;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  backdrop-filter: blur(3px);
+  box-shadow: 0 1px 5px rgba(37,99,235,0.12);
+  transition: all 0.18s;
+  z-index: 2;
+}
+.starBtn:hover {
+  background: #fff;
+  color: var(--gold);
+  transform: scale(1.12);
+}
+.starBtnActive {
+  color: var(--gold) !important;
+  background: #fff !important;
+}
+
+/* Main badge */
+.mainBadge {
+  position: absolute;
+  bottom: 7px;
+  left: 7px;
+  background: var(--green);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 50px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ✕ Remove button */
+.imgRemoveBtn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(201,64,64,0.88);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.18s;
+  z-index: 2;
+}
+.imgBox:hover .imgRemoveBtn { opacity: 1; }
+
+/* Change overlay */
+.imgOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(37,99,235,0.45);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 28px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  cursor: pointer;
+  z-index: 1;
+}
+.imgBox:hover .imgOverlay { opacity: 1; }
+
+/* Empty placeholder */
+.imgPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.imgPlaceholderIcon { color: var(--border); }
+.imgPlaceholderText {
+  font-size: 11px;
+  font-weight: 800;
+  color: #000;
+  margin: 0;
+  text-align: center;
+}
+.imgPlaceholderHint {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--border);
+  margin: 0;
+}
+
+/* Add slot */
+.imgAddSlot {
+  width: 130px;
+  height: 130px;
+  border-radius: 14px;
+  border: 2.5px dashed var(--border);
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.18s;
+  flex-shrink: 0;
+}
+.imgAddSlot:hover {
+  border-color: var(--green);
+  background: var(--greenBg);
+}
+.addSlotIcon {
+  font-size: 26px;
+  color: var(--green);
+  line-height: 1;
+  font-weight: 300;
+  transition: color 0.18s;
+}
+.addSlotLabel {
+  font-size: 11px;
+  font-weight: 800;
+  color: #000;
+  transition: color 0.18s;
+}
+.imgAddSlot:hover .addSlotIcon,
+.imgAddSlot:hover .addSlotLabel { color: var(--green2); }
+
+/* ── Bottom Actions ── */
+.bottomActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 32px 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 720px) {
+  .card { margin: 0 14px; padding: 20px 16px; }
+  .header, .tabsBar, .bottomActions { padding-left: 16px; padding-right: 16px; }
+  .basicGrid { grid-template-columns: 1fr; }
+  .fieldSpan2 { grid-column: span 1; }
+  .varHeader, .varRow { grid-template-columns: 1fr 1fr; }
+  .varRow .input:nth-child(3) { grid-column: span 2; }
+  .imgBoxMain { width: 130px; }
+}

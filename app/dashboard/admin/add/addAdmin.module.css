@@ -1,0 +1,276 @@
+/* PAGE */
+.pageWrapper {
+  width: 100%;
+  min-height: 100vh;
+  background: #f1f5f9;
+  padding: 76px 40px 40px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.pageHeader h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin: 0;
+}
+
+.backBtn {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.backBtn:hover {
+  text-decoration: underline;
+}
+
+/* CARD */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 20px;
+  width: 100%;
+  max-width: 700px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+  box-sizing: border-box;
+}
+
+.cardTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.permissionsTitle {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #92400e;
+  margin: 22px 0 12px;
+}
+
+/* ROW LAYOUT */
+.row {
+  display: flex;
+  gap: 16px;
+}
+
+.row .formGroup {
+  flex: 1;
+  min-width: 0;
+}
+
+/* FORM */
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.formGroup label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #92400e;
+  margin-bottom: 6px;
+}
+
+.required {
+  color: #dc2626;
+}
+
+.formGroup input[type="text"],
+.formGroup input[type="email"],
+.formGroup input[type="password"],
+.formGroup select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #fff;
+  color: #111;
+  outline: none;
+  transition: 0.2s;
+  box-sizing: border-box;
+}
+
+.formGroup select {
+  color: #1d4ed8;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.formGroup input:focus,
+.formGroup select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* STATUS */
+.statusGroup {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 2px;
+}
+
+.checkOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #111;
+  cursor: pointer;
+}
+
+.checkOption input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #d4a857;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* PERMISSIONS TABLE */
+.tableWrapper {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.permissionsTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.permissionsTable thead th {
+  background: #eef2ff;
+  color: #374151;
+  font-weight: 600;
+  text-align: center;
+  padding: 12px 10px;
+  font-size: 13px;
+}
+
+.permissionsTable thead th.moduleCol,
+.permissionsTable td.moduleCol {
+  text-align: left;
+}
+
+.permissionsTable tbody td {
+  text-align: center;
+  padding: 14px 10px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.permissionsTable tbody td.moduleCol {
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+.permCheckbox {
+  width: 18px;
+  height: 18px;
+  accent-color: #d4a857;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.dash {
+  color: #cbd5e1;
+  font-weight: 700;
+}
+
+/* BUTTONS */
+.modalActions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.cancelBtn {
+  padding: 12px 24px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cancelBtn:hover {
+  background: #f3f4f6;
+}
+
+.createBtn {
+  padding: 12px 28px;
+  background:blue;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+
+
+.createBtn:active {
+  transform: scale(0.98);
+}
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  .pageWrapper {
+    padding: 76px 16px 24px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .permissionsTable {
+    font-size: 12px;
+  }
+
+  .modalActions {
+    flex-direction: column;
+  }
+
+  .cancelBtn,
+  .createBtn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,221 @@
+/* PAGE */
+.pageWrapper {
+  width: 100%;
+  min-height: 100vh;
+  background: #f1f5f9;
+  padding-top: 76px;
+  box-sizing: border-box;
+}
+
+/* HEADER */
+.pageHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.pageHeader h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin: 0;
+}
+
+.backBtn {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.backBtn:hover {
+  text-decoration: underline;
+}
+
+/* CARD (CENTER + RESPONSIVE FIX) */
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+
+  width: 100%;
+  max-width: 700px;
+
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+/* TITLE */
+.cardTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* UPLOAD */
+.uploadZone {
+  width: 100%;
+  height: 160px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  border: 2px dashed #93c5fd;
+  border-radius: 12px;
+
+  background: #f8fafc;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.uploadZone:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.uploadIcon {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.uploadText {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.uploadHint {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+/* PREVIEW */
+.previewWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.previewImage {
+  width: 220px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #93c5fd;
+}
+
+/* REMOVE BUTTON (FIXED) */
+.removeBtn {
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+
+  border-radius: 6px;
+  border: none;
+
+  background: #dc2626;
+  color: white;
+
+  width: fit-content;
+}
+
+.removeBtn:hover {
+  background: #b91c1c;
+}
+
+/* FORM GROUP */
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+}
+
+/* LABEL */
+.formGroup label {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+.required {
+  color: red;
+}
+
+/* INPUT FIX */
+.formGroup input,
+.formGroup select,
+.formGroup textarea {
+  width: 100%;
+  max-width: 650px;
+
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+
+  font-size: 14px;
+  background: #f8fafc;
+  outline: none;
+  transition: 0.2s;
+}
+
+.formGroup textarea {
+  resize: none;
+}
+
+.formGroup input:focus,
+.formGroup select:focus,
+.formGroup textarea:focus {
+  border-color: #2563eb;
+  background: #fff;
+}
+
+/* BUTTONS */
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+
+  max-width: 700px;
+  margin-top: 20px;
+}
+
+/* CANCEL */
+.cancelBtn {
+  padding: 10px 16px;
+  background: white;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #2563eb;
+}
+
+.cancelBtn:hover {
+  background: #eff6ff;
+}
+
+/* CREATE */
+.createBtn {
+  padding: 10px 16px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.createBtn:hover {
+  background: #1d4ed8;
+}

@@ -1,0 +1,302 @@
+:root {
+  --bg: #f6f7f9;
+  --card-bg: #ffffff;
+  --border: #e4e7ec;
+  --text-main: #101828;
+  --text-muted: #667085;
+  --link: #2563eb;
+  --green-bg: #ecfdf3;
+  --green-text: #027a48;
+  --purple-bg: #f4f3ff;
+  --purple-text: #5925dc;
+}
+
+.page {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  color: var(--text-main);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 24px;
+}
+
+.topbarTitle {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--link);
+}
+
+.topbarIcons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconBtn {
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+.avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #fdb022;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  padding: 20px 24px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.headingRow {
+  margin-bottom: 6px;
+}
+
+.backLink {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: var(--link);
+}
+
+.headingMain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.headingMain h1 {
+  font-size: 20px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.badges {
+  display: flex;
+  gap: 8px;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  text-transform: lowercase;
+}
+
+.badgeActive {
+  background: var(--green-bg);
+  color: var(--green-text);
+}
+
+.badgeFeatured {
+  background: var(--purple-bg);
+  color: var(--purple-text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.leftCol,
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.cardTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--link);
+  margin: 0 0 14px;
+}
+
+.imageGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.imageBox {
+  position: relative;
+  background: #eef0f3;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imageBoxEmpty {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.imageTag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: #fdb022;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.productImg {
+  width: 200px;
+  height: 250px;
+  object-fit: cover;
+}
+
+.descBlock {
+  margin-bottom: 14px;
+}
+
+.descBlock:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.value {
+  margin: 0;
+  font-size: 13px;
+  color: var(--link);
+  line-height: 1.5;
+}
+
+.variants {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.variantRow {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.variantLabel {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.variantRow strong {
+  color: var(--text-main);
+}
+
+.kvList {
+  margin: 0;
+}
+
+.kvRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 12.5px;
+}
+
+.kvRow:last-child {
+  border-bottom: none;
+}
+
+.kvRow dt {
+  color: var(--link);
+  margin: 0;
+}
+
+.kvRow dd {
+  margin: 0;
+  color: var(--text-main);
+  text-align: right;
+}
+
+.strong {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.strike {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.imageGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.imageBox {
+  aspect-ratio: 1 / 1;
+  max-width: 180px;
+}
+
+.productImg {
+  width: 140px;
+  height: 180px;
+  object-fit: cover;
+}
