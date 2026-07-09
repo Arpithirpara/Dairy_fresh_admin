@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import styles from "./add.module.css";
 import { useProductForm } from "./useProductForm";
 import { ImageBox } from "./ImageBox";
+import API_URL from "../../../../config";
 
 export default function AddProduct() {
   const router = useRouter();
@@ -121,14 +122,14 @@ function BasicTab({ form, setForm }) {
 
   useEffect(() => {
     // Category
-    fetch("http://localhost:3002/api/category/getall")
+    fetch(`${API_URL}/api/category/getall`)
       .then((r) => r.json())
       .then((data) => setCategories(data.data || []))
       .catch((err) => console.log("Category error", err))
       .finally(() => setCatLoading(false));
 
     // Brand
-    fetch("http://localhost:3002/api/brand/getall")
+    fetch(`${API_URL}/api/brand/getall`)
       .then((r) => r.json())
       .then((data) => setBrands(data.data || []))
       .catch((err) => console.log("Brand error", err))

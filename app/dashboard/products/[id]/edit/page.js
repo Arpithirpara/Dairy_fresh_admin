@@ -4,8 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import styles from "./edit.module.css";
 import ImageCropModal from "../../../components/imgcrop";
 import { dataUrlToFile, readFileAsDataUrl } from "../../../components/imageCropUtils";
-
-const API = "http://localhost:3002";
+import API_URL from "../../../../../config";
 
 export default function EditProduct() {
   const { id } = useParams();
@@ -22,7 +21,7 @@ export default function EditProduct() {
     const load = async () => {
       try {
         setFetching(true);
-        const res = await fetch(`${API}/api/product/${id}`);
+        const res = await fetch(`${API_URL}/api/product/${id}`);
         const data = await res.json();
         const product = data.data;
 
@@ -60,7 +59,7 @@ export default function EditProduct() {
           if (img.file) {
             const fd = new FormData();
             fd.append("image", img.file);
-            const res = await fetch(`${API}/api/product/upload`, {
+            const res = await fetch(`${API_URL}/api/product/upload`, {
               method: "POST",
               body: fd,
             });
@@ -274,7 +273,7 @@ function BasicTab({ form, set }) {
   const [catLoading, setCatLoading] = useState(true);
 
   useEffect(() => {
-    fetch("http://localhost:3002/api/category/getall")
+    fetch(`${API_URL}/api/category/getall`)
       .then((r) => r.json())
       .then((data) => setCategories(data.data || []))
       .catch((err) => console.log("Category error", err))

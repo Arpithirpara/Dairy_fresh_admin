@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import styles from "./page.module.css";
+import API_URL from "../../../../config";
 
-const API_BASE = "http://localhost:3002/api/product";
 
 async function getProduct(id) {
   try {
-    const res = await fetch(`${API_BASE}/${id}`, {
+    const res = await fetch(`${API_URL}/${id}`, {
       cache: "no-store",
     });
 
