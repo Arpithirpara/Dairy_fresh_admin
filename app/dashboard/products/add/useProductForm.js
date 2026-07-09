@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import API_URL from "../../../../config";
 
 const emptyForm = {
   pname: "",
@@ -81,7 +82,7 @@ export function useProductForm() {
           if (image.file) {
             const formData = new FormData();
             formData.append("image", image.file);
-            const res = await fetch("http://localhost:3002/api/product/upload", {
+            const res = await fetch(`{API_URL}/api/product/upload`, {
               method: "POST",
               body: formData,
             });
@@ -96,7 +97,7 @@ export function useProductForm() {
       const { images, pcategory, ...cleanForm } = form;
       const categoryId = form.categoryId;
 
-      const res = await fetch("http://localhost:3002/api/product/add", {
+      const res = await fetch(`${API_URL}/api/product/add`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
