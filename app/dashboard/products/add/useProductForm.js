@@ -82,7 +82,7 @@ export function useProductForm() {
           if (image.file) {
             const formData = new FormData();
             formData.append("image", image.file);
-            const res = await fetch(`{API_URL}/api/product/upload`, {
+            const res = await fetch(`${API_URL}/api/product/upload`, {
               method: "POST",
               body: formData,
             });
